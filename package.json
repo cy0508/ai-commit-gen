@@ -1,0 +1,33 @@
+{
+  "name": "ai-commit-gen",
+  "version": "0.1.0",
+  "description": "AI-powered Conventional Commit message generator for Git diffs, with OpenAI-compatible, Ollama, and offline modes.",
+  "type": "module",
+  "bin": {
+    "aicmt": "./src/cli.js",
+    "ai-commit-gen": "./src/cli.js"
+  },
+  "scripts": {
+    "test": "node --test",
+    "check": "npm test && node scripts/smoke.js"
+  },
+  "keywords": [
+    "git",
+    "commit",
+    "conventional-commits",
+    "ai",
+    "cli",
+    "ollama",
+    "openai"
+  ],
+  "author": "AI Commit Gen Contributors",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "files": [
+    "src",
+    "README.md",
+    "LICENSE"
+  ]
+}
