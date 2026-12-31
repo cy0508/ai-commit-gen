@@ -34,3 +34,19 @@ test("summarizes multiple files", () => {
   assert.equal(analysis.files.length, 2);
   assert.equal(buildOfflineMessage(analysis, { type: "feat" }), "feat(src): update 2 files");
 });
+
+for (const [file, change, expected] of [
+  ["docs/usage.md", "+fix a typo", "docs(docs): update docs usage"],
+  ["tests/parser.test.js", "+test(\"handles empty input\", parseEmpty);", "test(tests): add tests parser.test"],
+  [".github/workflows/ci.yml", "+    - run: npm test", "ci(github): update .github workflows ci"],
+  ["package.json", '+  "version": "0.1.1",', "chore: update package"],
+  ["src/parser.js", "+// Fix a crash on empty input", "fix(src): fix parser"]
+]) {
+  test(`infers the offline message for ${file}`, () => {
+    const diff = [`diff --git a/${file} b/${file}`, `--- a/${file}`, `+++ b/${file}`, change].join("\n");
+    const analysis = analyzeDiff(diff);
+
+    assert.deepEqual(analysis.files, [file]);
+    assert.equal(buildOfflineMessage(analysis), expected);
+  });
+}
